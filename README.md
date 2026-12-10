@@ -1,68 +1,90 @@
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+# FoodShareBookFront
 
-## Available Scripts
+FoodShareBookFront is the web client for FoodShareBook, a recipe-sharing
+application. It provides screens for browsing and managing dishes and their
+ingredients, as well as measures, users, roles, and permissions. The frontend
+uses the ApiFoodShareBook Rails backend for data and authentication.
 
-In the project directory, you can run:
+## Tech stack
 
-### `npm start`
+- React 16 and Create React App (`react-scripts`)
+- JavaScript/JSX, with TypeScript used for some interfaces and components
+- React Router 5
+- Redux and Redux Thunk, React Query, and Zustand for client state and data
+- Axios for HTTP requests
+- Bootstrap 4, React-Bootstrap, and Material-UI 4
 
-Runs the app in the development mode.<br>
-Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
+## Run locally
 
-The page will reload if you make edits.<br>
-You will also see any lint errors in the console.
+### Prerequisites
 
-### `npm test`
+- Node.js and npm
+- A running ApiFoodShareBook backend (required for API-backed features)
 
-Launches the test runner in the interactive watch mode.<br>
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+The `package.json` engine field declares Node `10.16.0` and npm `6.9.0`, but
+the checked-in `package-lock.json` uses lockfile version 3, which requires a
+newer npm. For a local setup that can read this lockfile while avoiding the
+OpenSSL compatibility issue in the older Create React App toolchain, use Node
+`16.20.x` with npm `9.x`. For example, with nvm:
 
-### `npm run build`
+```sh
+nvm install 16.20
+nvm use 16.20
+npm install --global npm@9
+node --version
+npm --version
+```
 
-Builds the app for production to the `build` folder.<br>
-It correctly bundles React in production mode and optimizes the build for the best performance.
+Install dependencies and start the frontend from the repository root:
 
-The build is minified and the filenames include the hashes.<br>
-Your app is ready to be deployed!
+```sh
+npm install
+npm start
+```
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+The development server opens at `http://localhost:3000`.
 
-### `npm run eject`
+### Start the backend
 
-**Note: this is a one-way operation. Once you `eject`, you can’t go back!**
+In a separate terminal, start the ApiFoodShareBook backend on port `5000`.
+Follow the local database and secret setup instructions in that repository's
+README, then run:
 
-If you aren’t satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+```sh
+bin/rails server -p 5000
+```
 
-Instead, it will copy all the configuration files and the transitive dependencies (Webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you’re on your own.
+The frontend's Axios client is configured to call
+`http://localhost:5000/api/v1/`. The backend must allow requests from
+`http://localhost:3000` through its CORS configuration. No frontend `.env` file
+is required for the default local API URL.
 
-You don’t have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn’t feel obligated to use this feature. However we understand that this tool wouldn’t be useful if you couldn’t customize it when you are ready for it.
+## Application notes
 
-## Learn More
+- Sign in through the UI using an account available in the backend database.
+  The frontend stores the returned authentication token in an
+  `Authorization` cookie and uses it on API requests.
+- Route visibility includes a hard-coded admin check for `current_user.id ===
+  1`; do not treat it as a general role/permission check.
+- The API base URL is currently hard-coded in
+  `src/services/foodsharebook_api.js`.
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+## Common commands
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+Run the development server:
 
-### Code Splitting
+```sh
+npm start
+```
 
-This section has moved here: https://facebook.github.io/create-react-app/docs/code-splitting
+Run tests in non-interactive mode:
 
-### Analyzing the Bundle Size
+```sh
+npm test -- --watchAll=false
+```
 
-This section has moved here: https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size
+Create a production build:
 
-### Making a Progressive Web App
-
-This section has moved here: https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app
-
-### Advanced Configuration
-
-This section has moved here: https://facebook.github.io/create-react-app/docs/advanced-configuration
-
-### Deployment
-
-This section has moved here: https://facebook.github.io/create-react-app/docs/deployment
-
-### `npm run build` fails to minify
-
-This section has moved here: https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify
+```sh
+npm run build
+```
