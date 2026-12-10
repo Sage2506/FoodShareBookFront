@@ -2,7 +2,7 @@ import React, { Component } from 'react';
 import { connect } from 'react-redux';
 import { postIngredient, putIngredient } from "../../services/ingredient_requests";
 import IngredientForm from './form';
-import { Redirect } from 'react-router-dom'
+import { Navigate } from 'react-router-dom';
 import { uploadImageToCloudinary } from '../../lib/common';
 import { ingredientObject } from '../../models';
 import { getIngredient } from "../../services/ingredient_requests";
@@ -171,7 +171,7 @@ export class IngredientFormHOC extends Component {
         />
       );
     } else {
-      return <Redirect to={'/ingredients/' + this.props.newIngredient.id} />
+      return <Navigate replace to={'/ingredients/' + this.props.newIngredient.id} />
     }
   }
 }

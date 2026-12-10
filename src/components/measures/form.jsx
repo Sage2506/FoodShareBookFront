@@ -23,11 +23,11 @@ export default class MeasureForm extends Component {
         </Form.Group>
         <Form.Group as={Col} xl={8} xs={12} controlId="group" >
           <Form.Label>Group</Form.Label>
-          <Form.Control as="select" onChange={handleInputChange} value={group}>
+          <Form.Select onChange={handleInputChange} value={group}>
             <option value={'solid'}>Solid</option>
             <option value={'liquid'}>Liquid</option>
             <option value={'piece'}>Piece</option>
-          </Form.Control>
+          </Form.Select>
         </Form.Group>
         <Form.Group as={Col} xl={8} xs={12} controlId="equivalent">
           <Form.Label>Equivalent</Form.Label>

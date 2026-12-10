@@ -1,6 +1,6 @@
 import React, { Component } from 'react';
 import { DishForm } from "./form";
-import { Redirect } from 'react-router-dom'
+import { Navigate } from 'react-router-dom';
 import { connect } from 'react-redux';
 import { getDish, postDish} from '../../services/dish_requests';
 import { uploadImageToCloudinary } from '../../lib/common';
@@ -222,7 +222,7 @@ export class DishFormHOC extends Component {
         />
       );
     } else {
-      return <Redirect to={'/dishes/'+this.props.newDish.id} />
+      return <Navigate replace to={'/dishes/'+this.props.newDish.id} />
     }
   }
 }

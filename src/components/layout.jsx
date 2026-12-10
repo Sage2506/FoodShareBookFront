@@ -3,7 +3,7 @@ import { Navbar, Nav, NavItem, Container, Modal, Button } from "react-bootstrap"
 import { connect } from "react-redux";
 import { login, logout } from "../actions/user";
 import { clearError } from '../actions/error';
-import { IndexLinkContainer } from "react-router-bootstrap";
+import { LinkContainer } from "react-router-bootstrap";
 import {Cookies} from 'react-cookie';
 import LoginHOC from "./users/login_hoc";
 import { api } from "../services/foodsharebook_api";
@@ -53,14 +53,14 @@ export class Layout extends Component {
           </Modal>
           <header className="sticky-top" >
             <Navbar bg="primary" variant="dark" >
-              <Nav className="mr-auto">
-                <NavItem><IndexLinkContainer to="/"><Nav.Link ><p>Home</p></Nav.Link></IndexLinkContainer></NavItem>
-                <NavItem><IndexLinkContainer to="/"><Nav.Link ><p>Dishes</p></Nav.Link></IndexLinkContainer></NavItem>
-                <NavItem><IndexLinkContainer to="/ingredients"><Nav.Link><p>Ingredients</p></Nav.Link></IndexLinkContainer></NavItem>
-                { currentUser.role_id === 1 && <NavItem><IndexLinkContainer to="/measures"><Nav.Link><p>Measures</p></Nav.Link></IndexLinkContainer></NavItem>}
-                { currentUser.role_id === 1 && <NavItem><IndexLinkContainer to="/users"><Nav.Link><p>Users</p></Nav.Link></IndexLinkContainer></NavItem>}
-                { currentUser.role_id === 1 && <NavItem><IndexLinkContainer to="/roles"><Nav.Link><p>Roles</p></Nav.Link></IndexLinkContainer></NavItem>}
-                { currentUser.role_id === 1 && <NavItem><IndexLinkContainer to="/Permissions"><Nav.Link><p>Permissions</p></Nav.Link></IndexLinkContainer></NavItem> }
+              <Nav className="me-auto">
+                <NavItem><LinkContainer to="/"><Nav.Link ><p>Home</p></Nav.Link></LinkContainer></NavItem>
+                <NavItem><LinkContainer to="/"><Nav.Link ><p>Dishes</p></Nav.Link></LinkContainer></NavItem>
+                <NavItem><LinkContainer to="/ingredients"><Nav.Link><p>Ingredients</p></Nav.Link></LinkContainer></NavItem>
+                { currentUser.role_id === 1 && <NavItem><LinkContainer to="/measures"><Nav.Link><p>Measures</p></Nav.Link></LinkContainer></NavItem>}
+                { currentUser.role_id === 1 && <NavItem><LinkContainer to="/users"><Nav.Link><p>Users</p></Nav.Link></LinkContainer></NavItem>}
+                { currentUser.role_id === 1 && <NavItem><LinkContainer to="/roles"><Nav.Link><p>Roles</p></Nav.Link></LinkContainer></NavItem>}
+                { currentUser.role_id === 1 && <NavItem><LinkContainer to="/Permissions"><Nav.Link><p>Permissions</p></Nav.Link></LinkContainer></NavItem> }
                 <NavItem><Nav.Link onClick={this.logout} ><p>Logout</p></Nav.Link></NavItem>
               </Nav>
             </Navbar>

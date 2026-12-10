@@ -1,10 +1,10 @@
 import React, { Component } from 'react';
-import { Form, Col, Button } from "react-bootstrap";
+import { Form, Row, Col, Button } from "react-bootstrap";
 export class DishIngredientForm extends Component {
   render() {
     return (
       <Form>
-        <Form.Row>
+        <Row>
           <Form.Group as={Col}  xs={12} controlId="formGridEmail">
             <Form.Label>Email</Form.Label>
             <Form.Control type="email" placeholder="Enter email" />
@@ -14,7 +14,7 @@ export class DishIngredientForm extends Component {
             <Form.Label>Password</Form.Label>
             <Form.Control type="password" placeholder="Password" />
           </Form.Group>
-        </Form.Row>
+        </Row>
 
         <Form.Group controlId="formGridAddress1">
           <Form.Label>Address</Form.Label>
@@ -26,7 +26,7 @@ export class DishIngredientForm extends Component {
           <Form.Control placeholder="Apartment, studio, or floor" />
         </Form.Group>
 
-        <Form.Row>
+        <Row>
           <Form.Group  xs={12} as={Col}controlId="formGridCity">
             <Form.Label>City</Form.Label>
             <Form.Control />
@@ -34,17 +34,17 @@ export class DishIngredientForm extends Component {
 
           <Form.Group xs={12} as={Col} controlId="formGridState">
             <Form.Label>State</Form.Label>
-            <Form.Control as="select">
+            <Form.Select>
               <option>Choose...</option>
               <option>...</option>
-            </Form.Control>
+            </Form.Select>
           </Form.Group>
 
           <Form.Group as={Col} xs={6} controlId="formGridZip">
             <Form.Label>Zip</Form.Label>
             <Form.Control />
           </Form.Group>
-        </Form.Row>
+        </Row>
 
         <Form.Group id="formGridCheckbox">
           <Form.Check type="checkbox" label="Check me out" />

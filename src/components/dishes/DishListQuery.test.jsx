@@ -1,11 +1,11 @@
 import React from 'react';
 import { render, screen } from '@testing-library/react';
-import { QueryClient, QueryClientProvider } from 'react-query';
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import DishListQuery from './DishListQuery';
 import { getDishSummaries } from '../../bff/dishesBff';
 
-jest.mock('../../bff/dishesBff', () => ({
-    getDishSummaries: jest.fn()
+vi.mock('../../bff/dishesBff', () => ({
+    getDishSummaries: vi.fn()
 }));
 
 const renderComponent = () => {

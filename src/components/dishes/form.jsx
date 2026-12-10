@@ -1,5 +1,5 @@
 import React, { Component } from 'react';
-import { Form, Button, Col, FormGroup, ListGroup, Alert } from "react-bootstrap";
+import { Form, Button, Row, Col, FormGroup, ListGroup, Alert } from "react-bootstrap";
 import { default as Autosuggest } from "../common/autosuggest_hoc";
 import DishIngredientListItemHoc from "../dish_ingredients/list_item_hoc";
 export class DishForm extends Component {
@@ -78,7 +78,7 @@ export class DishForm extends Component {
           <Autosuggest selected_item={selected_item} />
         </Form.Group>
         <FormGroup as={Col} xl={8} xs={12}>
-        <Form.Row>
+        <Row>
           <Col xl={6} xs={5}>
             <Form.Control
               disabled
@@ -88,7 +88,7 @@ export class DishForm extends Component {
             />
           </Col>
           <Col>
-          <Form.Control as="select"
+          <Form.Select
             onChange={handleSelectChange}
             disabled={ingredient_id === -1 || measures.length < 1 }
             value={new_ingredient.measure_id}
@@ -98,7 +98,7 @@ export class DishForm extends Component {
               <option key={`m_${measure.id}`} value={measure.id}>{measure.name}</option>
               )
             }
-          </Form.Control>
+          </Form.Select>
           </Col>
           <Col>
           <Form.Control
@@ -119,7 +119,7 @@ export class DishForm extends Component {
             >
             <i className="fas fa-plus"></i></Button>
           </Col>
-        </Form.Row>
+        </Row>
         <Alert variant={"warning"}>
           This is a alert—check it out!
         </Alert>

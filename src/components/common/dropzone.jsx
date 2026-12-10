@@ -1,7 +1,7 @@
 import React, { Component, Fragment } from 'react';
 import Dropzone from "react-dropzone";
 import { Image } from 'react-bootstrap';
-import Paper from '@material-ui/core/Paper';
+import Paper from '@mui/material/Paper';
 export class CustomDropzone extends Component {
   render() {
     let {

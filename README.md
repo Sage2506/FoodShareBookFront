@@ -5,14 +5,27 @@ application. It provides screens for browsing and managing dishes and their
 ingredients, as well as measures, users, roles, and permissions. The frontend
 uses the ApiFoodShareBook Rails backend for data and authentication.
 
+## Current features
+
+- Browse, search, paginate, and view dishes; create and edit dish and ingredient
+  records.
+- Work with ingredient measures and dish-ingredient associations.
+- Sign in against the API and use the returned token for API requests.
+- Provide additional user, role, permission, and measure screens in the route
+  set shown when the current user has ID `1`.
+
+The route check for user ID `1` only controls which screens the frontend shows;
+it is not a substitute for authorization in the backend. See [Wiki.md](./Wiki.md)
+for the current architecture and implementation notes.
+
 ## Tech stack
 
-- React 16 and Create React App (`react-scripts`)
+- React 19, built with Vite (Vitest for tests)
 - JavaScript/JSX, with TypeScript used for some interfaces and components
-- React Router 5
-- Redux and Redux Thunk, React Query, and Zustand for client state and data
+- React Router 7
+- Redux and Redux Thunk, TanStack React Query, and Zustand for client state and data
 - Axios for HTTP requests
-- Bootstrap 4, React-Bootstrap, and Material-UI 4
+- Bootstrap 5, React-Bootstrap 2, and MUI
 
 ## Run locally
 
@@ -21,19 +34,7 @@ uses the ApiFoodShareBook Rails backend for data and authentication.
 - Node.js and npm
 - A running ApiFoodShareBook backend (required for API-backed features)
 
-The `package.json` engine field declares Node `10.16.0` and npm `6.9.0`, but
-the checked-in `package-lock.json` uses lockfile version 3, which requires a
-newer npm. For a local setup that can read this lockfile while avoiding the
-OpenSSL compatibility issue in the older Create React App toolchain, use Node
-`16.20.x` with npm `9.x`. For example, with nvm:
-
-```sh
-nvm install 16.20
-nvm use 16.20
-npm install --global npm@9
-node --version
-npm --version
-```
+Use a current Node.js LTS release (Vite requires Node 20.19+ or 22.12+).
 
 Install dependencies and start the frontend from the repository root:
 
@@ -62,10 +63,11 @@ is required for the default local API URL.
 ## Application notes
 
 - Sign in through the UI using an account available in the backend database.
-  The frontend stores the returned authentication token in an
-  `Authorization` cookie and uses it on API requests.
-- Route visibility includes a hard-coded admin check for `current_user.id ===
-  1`; do not treat it as a general role/permission check.
+  When "remember me" is selected, the frontend stores the returned token in an
+  `Authorization` cookie; it also sets the token as Axios's default
+  `Authorization` header for API requests.
+- Route visibility includes a hard-coded check for `current_user.id === 1`;
+  this is not a general role/permission check or a backend security boundary.
 - The API base URL is currently hard-coded in
   `src/services/foodsharebook_api.js`.
 
@@ -80,7 +82,7 @@ npm start
 Run tests in non-interactive mode:
 
 ```sh
-npm test -- --watchAll=false
+npm test
 ```
 
 Create a production build:

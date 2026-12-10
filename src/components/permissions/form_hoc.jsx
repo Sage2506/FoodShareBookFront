@@ -1,6 +1,6 @@
 import React, {Component} from 'react';
 import { connect } from 'react-redux';
-import { Redirect } from 'react-router';
+import { Navigate } from 'react-router-dom';
 import { getPermission } from '../../actions/permission';
 import { setRoles } from '../../actions/role';
 import { getAndDispatch } from '../../services/common_requests';
@@ -72,7 +72,7 @@ export class PermissionsFormHOC extends Component {
   render() {
     const { newPermission } = this.props
     if ( newPermission.id !== undefined) {
-      return <Redirect to={'/permissions/'+newPermission.id}/>
+      return <Navigate replace to={'/permissions/'+newPermission.id}/>
     } else {
       const { permissionTypes, roles } = this.props
       const { formSubmited, permission } = this.state

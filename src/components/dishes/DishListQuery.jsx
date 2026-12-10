@@ -1,5 +1,5 @@
 import React from 'react';
-import { useQuery } from 'react-query';
+import { useQuery } from '@tanstack/react-query';
 import { getDishSummaries } from '../../bff/dishesBff';
 import useDishFilterStore from '../../stores/useDishFilterStore';
 
@@ -9,10 +9,10 @@ function DishListQuery() {
     const setSearchTerm = useDishFilterStore((state) => state.setSearchTerm);
     const searchTerm = useDishFilterStore((state) => state.searchTerm);
 
-    const { data: dishes = [], isLoading, isError, error } = useQuery(
-        'dishes',
-        getDishSummaries
-    );
+    const { data: dishes = [], isLoading, isError, error } = useQuery({
+        queryKey: ['dishes'],
+        queryFn: getDishSummaries
+    });
 
     const visibleDishes = dishes.filter((dish) => dish.name.toLowerCase().includes(searchTerm.toLowerCase()))
 

@@ -1,41 +1,15 @@
 import React, { Component } from 'react';
-import Button from '@material-ui/core/Button';
-import { makeStyles  } from '@material-ui/core/styles';
-import Container from '@material-ui/core/Container';
-import CssBaseline from '@material-ui/core/CssBaseline';
-import Avatar from '@material-ui/core/Avatar';
-import LockOutlinedIcon from '@material-ui/icons/LockOutlined';
-import Typography from '@material-ui/core/Typography';
-import TextField from '@material-ui/core/TextField';
-import FormControlLabel from '@material-ui/core/FormControlLabel';
-import Checkbox from '@material-ui/core/Checkbox';
-import Grid from '@material-ui/core/Grid';
-import Link from '@material-ui/core/Link';
-
-const useStyles = makeStyles(theme => ({
-  '@global': {
-    body: {
-      backgroundColor: theme.palette.common.white,
-    },
-  },
-  paper: {
-    marginTop: theme.spacing(8),
-    display: 'flex',
-    flexDirection: 'column',
-    alignItems: 'center',
-  },
-  avatar: {
-    margin: theme.spacing(1),
-    backgroundColor: theme.palette.secondary.main,
-  },
-  form: {
-    width: '100%', // Fix IE 11 issue.
-    marginTop: theme.spacing(1),
-  },
-  submit: {
-    margin: theme.spacing(3, 0, 2),
-  },
-}));
+import Button from '@mui/material/Button';
+import Container from '@mui/material/Container';
+import CssBaseline from '@mui/material/CssBaseline';
+import Avatar from '@mui/material/Avatar';
+import LockOutlinedIcon from '@mui/icons-material/LockOutlined';
+import Typography from '@mui/material/Typography';
+import TextField from '@mui/material/TextField';
+import FormControlLabel from '@mui/material/FormControlLabel';
+import Checkbox from '@mui/material/Checkbox';
+import Grid from '@mui/material/Grid';
+import Link from '@mui/material/Link';
 
 export const Login = props => {
 
@@ -48,19 +22,18 @@ export const Login = props => {
     rememberMe
   } = props
 
-  const classes = useStyles()
   return (
     <Container component="main" maxWidth="xs">
     <CssBaseline />
-    <div className={classes.paper}>
-      <Avatar >
+    <div style={{ marginTop: 64, display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
+      <Avatar sx={{ m: 1, bgcolor: 'secondary.main' }}>
         <LockOutlinedIcon/>
       </Avatar>
     
     <Typography component="h1" variant="h5">
       Sign in
     </Typography>
-    <form className={classes.form} noValidate onSubmit={handleInputSubmit} >
+    <form style={{ width: '100%', marginTop: 8 }} noValidate onSubmit={handleInputSubmit} >
         <TextField
           variant="outlined"
           margin="normal"
@@ -98,17 +71,17 @@ export const Login = props => {
         color="primary"
         fullWidth
         type="submit"
-        className={classes.submit}
+        sx={{ mt: 3, mb: 2 }}
       >
         Login
       </Button>
       <Grid container>
-        <Grid item xs>
+        <Grid size="grow">
           <Link href="#" variant="body2">
             Forgot password?
           </Link>
         </Grid>
-        <Grid item>
+        <Grid>
           <Link href="#" variant="body2">
             {"Don't have an account? Sign Up"}
           </Link>

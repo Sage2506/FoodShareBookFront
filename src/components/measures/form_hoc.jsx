@@ -1,6 +1,6 @@
 import React, { Component } from 'react';
 import { connect } from 'react-redux';
-import { Redirect } from 'react-router-dom';
+import { Navigate } from 'react-router-dom';
 import { measureObject } from '../../models';
 import { getMeasure, postMeasure, putMeasure } from '../../services/measure_request';
 import MeasureForm from './form';
@@ -82,7 +82,7 @@ export class MeasureFormHOC extends Component {
 
   render() {
     if(this.props.newMeasure && this.props.newMeasure.id){
-      return <Redirect to = {`/measures/${this.props.newMeasure.id}`}/>
+      return <Navigate replace to = {`/measures/${this.props.newMeasure.id}`}/>
     } else {
 
       const { name, group, equivalent } = this.state.measure;
